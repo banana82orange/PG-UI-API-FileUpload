@@ -1,3 +1,5 @@
 /backend/logs
 *.log
 
+/frontend/.angular
+/frontend/node_modules

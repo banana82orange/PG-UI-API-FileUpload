@@ -1,0 +1,3 @@
+
+<app-passenger-form [selectedData]="selectedPassenger" (onSave)="onSave($event)"></app-passenger-form>
+<app-passenger-table [passengers]="passengers" (onEdit)="editRow($event)" [filename]="filename" (downloadFile)="onDownload()"></app-passenger-table>

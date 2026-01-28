@@ -1,0 +1,44 @@
+ <form [formGroup]="fg" class="grid-form">
+      <div class="row">
+        <label>First name <span class="red">*</span></label>
+        <input formControlName="firstName">
+        @if(this.isSubmitted && fg.get('firstName')?.invalid){
+            <div class="error">Invalid First name</div>
+        }
+        <label>Last name <span class="red">*</span></label>
+        <input formControlName="lastName">
+        @if(this.isSubmitted && fg.get('lastName')?.invalid){
+            <div class="error">Invalid Last name</div>
+        }
+      </div>
+
+      <div class="row">
+        <label>Gender <span class="red">*</span></label>
+        <select formControlName="gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+        @if(this.isSubmitted && fg.get('gender')?.invalid){
+            <div class="error">Invalid Gender</div>
+        }
+        <label>Date of birth <span class="red">*</span></label>
+        <input type="date" formControlName="dob" >
+        @if(this.isSubmitted && fg.get('dob')?.invalid){
+            <div class="error">Invalid Date of birth</div>
+        }
+      </div>
+
+      <div class="row">
+        <label>Nationality <span class="red">*</span></label>
+        <input formControlName="nationality">
+        @if(this.isSubmitted && fg.get('nationality')?.invalid){
+            <div class="error">Invalid Nationality</div>
+        }
+      </div>
+
+      <div class="actions">
+        <button class="btn-save" (click)="save()" [disabled]="!isEdit()">Save</button>
+        <button class="btn-clear" (click)="clear()" [disabled]="!isEdit()">Clear</button>
+      </div>
+</form>

@@ -1,0 +1,141 @@
+/* Container หลัก */
+.grid-form {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* การจัดวาง Row โดยใช้ Grid */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* สัดส่วน Label 1ส่วน : Input 2ส่วน */
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* ปรับแต่ง Label และ Input */
+label {
+  font-weight: 600;
+  color: #4a5568;
+  text-align: right; /* ดัน label ชิดขวาในหน้าจอใหญ่ */
+}
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+/* จัดการส่วน Error */
+.error {
+  grid-column: 2; /* ให้ข้อความ error ตรงกับช่อง input */
+  color: #e53e3e;
+  font-size: 0.85rem;
+  margin-top: -12px;
+  margin-bottom: 10px;
+}
+
+.red {
+  color: #e53e3e;
+}
+
+/* ปุ่ม Action */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #edf2f7;
+}
+
+button {
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-save {
+  background-color: #48bb78;
+  color: white;
+}
+
+.btn-save:hover {
+  background-color: #38a169;
+}
+.btn-save:disabled {
+  background-color: #cbd5e0 !important;
+  color: #718096 !important;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 0.6;
+}
+
+.btn-clear {
+  background-color: #edf2f7;
+  color: #4a5568;
+}
+
+.btn-clear:hover {
+  background-color: #e2e8f0;
+}
+.btn-clear:disabled {
+  background-color: #cbd5e0 !important;
+  color: #718096 !important;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 0.6;
+}
+
+/* --- Responsive สำหรับหน้าจอมือถือ --- */
+@media (max-width: 600px) {
+  .grid-form {
+    padding: 15px;
+    width: 95%;
+  }
+
+  .row {
+    grid-template-columns: 1fr; /* เปลี่ยนเป็นแถวเดียวในมือถือ */
+    gap: 5px;
+  }
+
+  label {
+    text-align: left; /* สลับ label มาชิดซ้าย */
+    margin-bottom: 2px;
+  }
+
+  .error {
+    grid-column: 1; /* ข้อความ error เต็มบรรทัด */
+    margin-top: 2px;
+  }
+
+  .actions {
+    flex-direction: column; /* ปุ่มวางซ้อนกัน */
+  }
+
+  button {
+    width: 100%;
+  }
+}

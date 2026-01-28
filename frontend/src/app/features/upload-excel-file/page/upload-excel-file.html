@@ -1,0 +1,44 @@
+<section class="initial-container">
+  <h1 class="page-title">Initial Page</h1>
+
+  <div class="form-card">
+    <div class="form-group">
+      <label class="form-label">Flight no <span class="required error-text">*</span></label>
+      <input type="text" [formControl]="flightno" class="form-input" placeholder="e.g. TG121" />
+      @if(isFlightNoValid()){
+        <div class="error-msg">
+          @if(flightno.errors?.['required']){ <span class="error-text">This field is required</span> }
+          @if(flightno.errors?.['pattern']){ <span class="error-text">Invalid flight no format</span> }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Excel file <span class="required error-text">*</span></label>
+      <div class="upload-box" [class.error-border]="isFileValid()">
+        <span class="file-name">
+          {{ selectedFileName() || 'No file selected' }}
+        </span>
+        <button type="button" (click)="fileInput.click()" class="browse-btn">
+          Browse File
+        </button>
+        <input #fileInput type="file" (change)="onFileChange($event)" accept=".xlsx" style="display: none;" />
+      </div>
+      @if(isFileValid()){
+        <div class="error-msg error-text">This field is required</div>
+      }
+      @if(errors()?.length){
+        <div class="error-msg error-text">
+          @for(error of errors()! ; track $index){
+            <div>{{ error }}</div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="action-footer">
+    <button class="btn-save" (click)="onSubmit()">Save</button>
+    <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+  </div>
+</section>

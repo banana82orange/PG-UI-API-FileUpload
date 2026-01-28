@@ -1,0 +1,40 @@
+<section class="table-container">
+<table class="table">
+      <thead class="thead">
+        <tr>
+          <th>No.</th>
+          <th></th>
+          <th>First name</th>
+          <th>Last name</th>
+          <th>Gender</th>
+          <th>Date of birth</th>
+          <th>Nationality</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(p of passengers; track $index){
+            <tr>
+                <td>{{ $index + 1 }}</td>
+                <td><button (click)="onEdit.emit(p)">✏️</button></td>
+                <td>{{ p.firstName }}</td>
+                <td>{{ p.lastName }}</td>
+                <td>{{ p.gender }}</td>
+                <td>{{ p.dob }}</td>
+                <td>{{ p.nationality }}</td>
+            </tr>
+        }
+
+      </tbody>
+    </table>
+
+</section>
+
+    <div class="footer-section">
+        <div class="file-section">
+        <span>File >> </span>
+        <a class="file-link" (click)="onDownload()">{{ filename }}</a>
+        </div>
+        <div class="cancel-section">
+        <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+        </div>
+    </div>
