@@ -3,3 +3,4 @@
 
 /frontend/.angular
 /frontend/node_modules
+/backend/logs
